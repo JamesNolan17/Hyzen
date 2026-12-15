@@ -3,54 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="description" content="Try four lighting themes for the HYZEN67. Hyzen is an independent macOS menu bar app for per-key, front and receiver lighting.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Why we built a native Mac menu bar app for the Lofree HYZEN67. Keep WASD red, keep the front light moving and restore colors over USB and 2.4 GHz.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https://www.lofree.co; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Hyzen — HYZEN67 for macOS</title>
 <link rel="stylesheet" href="./hyzen.css">
 <script defer src="./hyzen.js"></script>
 </head>
 <body>
 <header>
-  <strong><i aria-hidden="true">H</i> Hyzen</strong>
-  <nav><select id="language" aria-label="Language · 语言 · 語言"><option value="auto">System</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="en">English</option></select>
-  <a href="https://github.com/JamesNolan17/Hyzen">GitHub ↗</a></nav>
+  <a class="brand" href="./"><i aria-hidden="true">H</i>Hyzen</a>
+  <nav>
+    <a class="why" href="#why" data-t="why">Why Hyzen?</a>
+    <select id="language" aria-label="Language · 语言 · 語言"><option value="auto">System</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="en">English</option></select>
+    <a href="https://github.com/JamesNolan17/Hyzen">GitHub ↗</a>
+  </nav>
 </header>
 <main>
-  <div class="eyebrow"><b></b> HYZEN67 <span> / </span> macOS 14+</div>
-  <h1 data-t="title">67 keys. <em>Your colors.</em></h1>
-  <p data-t="sub">Design a look for your keys, front light and receiver from the Mac menu bar.</p>
-  <figure>
-    <svg id="board" viewBox="0 0 970 388" role="img" aria-label="HYZEN67">
-      <defs>
-        <linearGradient id="alu" x2=".85" y2="1"><stop stop-color="#eef1f4"/><stop offset=".42" stop-color="#b7bdc6"/><stop offset=".7" stop-color="#d3d6db"/><stop offset="1" stop-color="#9199a8"/></linearGradient>
-        <linearGradient id="metal"><stop stop-color="#616c78"/><stop offset=".22" stop-color="#f3f4f5"/><stop offset=".64" stop-color="#a8b1bd"/><stop offset="1" stop-color="#4c5560"/></linearGradient>
-        <linearGradient id="cap" x2="0" y2="1"><stop stop-color="#fdfefe"/><stop offset=".77" stop-color="#bbc2cd"/><stop offset="1" stop-color="#8d929a"/></linearGradient>
-        <radialGradient id="light"><stop stop-color="currentColor"/><stop offset=".44" stop-color="currentColor" stop-opacity=".82"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
-        <filter id="blur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
-      </defs>
-      <g id="front"><rect x="50" y="340" width="870" height="15" rx="7" filter="url(#blur)" opacity=".76"/><rect x="48" y="338" width="874" height="5" rx="2"/></g>
-      <rect x="782" y="3" width="48" height="26" rx="6" fill="url(#metal)"/><rect x="709" y="12" width="16" height="18" rx="3" fill="url(#metal)"/>
-      <rect x="25" y="22" width="920" height="317" rx="16" fill="#747e8c"/>
-      <rect x="25" y="19" width="920" height="314" rx="15" fill="url(#alu)" stroke="#eff4ff"/>
-      <rect x="42" y="36" width="886" height="279" rx="7" fill="#202833" stroke="#737781"/>
-      <g font-size="8" fill="#ced3dd" font-family="monospace"><text x="56" y="52" letter-spacing="3">H Y Z E N</text><text x="811" y="52" letter-spacing="2">USB   2.4G   BT</text></g>
-      <g id="caps"></g>
-    </svg>
-    <noscript>Enable JavaScript for an interactive preview. No hardware access is required.</noscript>
-    <figcaption data-t="try">Choose a theme to preview it</figcaption>
-    <div id="themes"></div>
-    <p class="note" data-t="note">Illustration only. This page never connects to your keyboard.</p>
+  <div class="intro">
+    <div class="meta"><b></b> HYZEN67 <span>/</span> macOS 14+ <span>/</span> <span data-t="status">In development</span></div>
+    <h1><span data-t="lead">I just wanted </span><span class="letters" aria-label="WASD"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span data-t="end"> in red.</span></h1>
+    <p data-t="sub">Leave the other keys alone and keep the front light moving. I couldn’t find that combination in Lofree’s web driver, so I built a menu bar app for my Mac.</p>
+  </div>
+  <figure id="preview">
+    <div id="stage">
+      <img width="2000" height="2000" id="top" fetchpriority="high" alt="Lofree HYZEN67 Silver" src="https://www.lofree.co/cdn/shop/files/Hyzen_Silver_PI03.webp?v=1784181390&amp;width=2000">
+      <svg viewBox="100 325 800 380" id="board" role="img" aria-labelledby="lighting">
+        <defs>
+          <clipPath id="well"><rect x="142" y="409" width="718" height="225" rx="3"/></clipPath>
+          <radialGradient id="halo"><stop/><stop offset=".26" stop-opacity=".9"/><stop offset=".56" stop-opacity=".48"/><stop offset="1" stop-opacity="0"/></radialGradient>
+          <linearGradient id="trail"><stop stop-opacity="0"/><stop offset=".45" stop-opacity=".35"/><stop offset=".87"/><stop offset="1" stop-opacity="0"/></linearGradient>
+          <filter id="bloom" x="-50%" y="-250%" width="200%" height="600%"><feGaussianBlur stdDeviation="5"/></filter>
+          <clipPath id="desk"><rect x="130" y="665" width="744" height="39" rx="3"/></clipPath>
+        </defs>
+        <g id="fallback" visibility="hidden"><rect x="113" y="358" width="777" height="307" rx="5" fill="#d4d5d6"/><rect x="142" y="386" width="718" height="248" rx="4" fill="#303133"/></g>
+        <g clip-path="url(#well)">
+          <rect x="142" y="409" width="718" height="225" fill="#222b39" opacity=".19"/>
+          <g id="caps"></g>
+        </g>
+        <g clip-path="url(#desk)">
+          <g id="front"><rect x="133" y="666" width="732" height="12" rx="5" opacity=".9" filter="url(#bloom)"/><rect x="135" y="665" width="728" height="3" rx="1" opacity=".65"/></g>
+        </g>
+      </svg>
+    </div>
+    <div class="controls">
+    <div id="comparison" hidden>
+      <button type="button" id="cycle" data-t="cycle" aria-pressed="true"></button>
+      <button type="button" id="rainbow" data-t="rainbow" aria-pressed="false"></button>
+      <button type="button" id="back" data-t="back"></button>
+    </div>
+      <div id="themes" role="group" aria-label="Themes"></div>
+      <button id="pin" type="button" role="switch" aria-checked="true"><span class="switch"></span><span data-t="red">Keep WASD red</span></button>
+      <button id="play" type="button" aria-label="Pause"><span aria-hidden="true"></span></button>
+    </div>
+    <figcaption><span id="lighting" aria-live="polite"></span><span data-t="note">Web preview only. No device access.</span></figcaption>
   </figure>
-  <section>
-    <div><h2 data-t="status">In development</h2><p data-t="release">No installer yet. The first Mac build will appear on GitHub Releases.</p></div>
-    <a href="https://github.com/JamesNolan17/Hyzen/releases" data-t="link">View releases ↗</a>
+  <div class="story" id="why">
+    <div class="wrap">
+      <div class="chapter">
+        <div class="text">
+          <span class="index">01 &nbsp;/&nbsp; macOS</span>
+          <h2 data-t="whyWeb"></h2>
+          <p data-t="web"></p>
+          <p data-t="menu"></p>
+        </div>
+        <div class="picture angle">
+          <img width="2000" height="2000" loading="lazy" alt="HYZEN67 Silver" src="https://www.lofree.co/cdn/shop/files/Hyzen_Silver_PI01.webp?v=1784181390&amp;width=2000">
+        </div>
+      </div>
+      <div class="chapter reverse">
+        <div class="text">
+          <span class="index">02 &nbsp;/&nbsp; RGB</span>
+          <h2 data-t="whyFront"></h2>
+          <p data-t="four"></p>
+          <p data-t="front"></p>
+          <button type="button" id="compare" data-t="compare"></button>
+        </div>
+        <div class="picture face">
+          <img width="2000" height="2000" loading="lazy" alt="HYZEN67 Silver" src="https://www.lofree.co/cdn/shop/files/Hyzen_Silver_PI02.webp?v=1784181390&amp;width=2000">
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="text">
+          <span class="index">03 &nbsp;/&nbsp; USB + 2.4G</span>
+          <h2 data-t="whyBlack"></h2>
+          <p data-t="power"></p>
+          <p data-t="restore"></p>
+        </div>
+        <div class="picture dial">
+          <img width="2000" height="2000" loading="lazy" alt="HYZEN67 Silver" src="https://www.lofree.co/cdn/shop/files/Hyzen_Silver_PI05.webp?v=1784181390&amp;width=2000">
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="wrap bottom">
+    <div class="intro2">
+      <h2 data-t="guide">Before you install</h2>
+      <p data-t="release">No installer yet. The first Mac build will appear on GitHub Releases.</p>
+      <a href="https://github.com/JamesNolan17/Hyzen/releases" data-t="link">View releases ↗</a>
+    </div>
+    <article>
+      <details open><summary data-t="connect"></summary><p data-t="usb"></p></details>
+      <details><summary data-t="hub"></summary><p data-t="factory"></p><a href="https://hyzen.lofree.tech/" rel="external">Lofree HUB ↗</a></details>
+      <details><summary data-t="privacy"></summary><p data-t="permissions"></p></details>
+      <details><summary data-t="apply"></summary><p data-t="save"></p></details>
+    </article>
   </section>
-  <article><h2 data-t="guide">Before you install</h2>
-    <details open><summary data-t="connect">Which keyboards work?</summary><p data-t="usb"></p></details>
-    <details><summary data-t="privacy">Why Input Monitoring?</summary><p data-t="permissions"></p></details>
-    <details><summary data-t="apply">Does previewing a theme write to the keyboard?</summary><p data-t="save"></p></details>
-  </article>
 </main>
-<footer data-t="legal">Independent project. Not affiliated with or endorsed by Lofree.</footer>
-</body></html>
+<footer><span data-t="legal"></span><a href="https://www.lofree.co/products/hyzen-mechanical-magnetic-keyboard" data-t="credit">Product photos by Lofree ↗</a></footer>
+</body>
+</html>
