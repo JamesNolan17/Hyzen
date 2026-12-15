@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Try four lighting themes for the HYZEN67. Hyzen is an independent macOS menu bar app for per-key, front and receiver lighting.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Hyzen — HYZEN67 for macOS</title>
+<link rel="stylesheet" href="./hyzen.css">
+<script defer src="./hyzen.js"></script>
+</head>
+<body>
+<header>
+  <strong><i aria-hidden="true">H</i> Hyzen</strong>
+  <nav><select id="language" aria-label="Language · 语言 · 語言"><option value="auto">System</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="en">English</option></select>
+  <a href="https://github.com/JamesNolan17/Hyzen">GitHub ↗</a></nav>
+</header>
+<main>
+  <div class="eyebrow"><b></b> HYZEN67 <span> / </span> macOS 14+</div>
+  <h1 data-t="title">67 keys. <em>Your colors.</em></h1>
+  <p data-t="sub">Design a look for your keys, front light and receiver from the Mac menu bar.</p>
+  <figure>
+    <svg id="board" viewBox="0 0 970 388" role="img" aria-label="HYZEN67">
+      <defs>
+        <linearGradient id="alu" x2=".85" y2="1"><stop stop-color="#eef1f4"/><stop offset=".42" stop-color="#b7bdc6"/><stop offset=".7" stop-color="#d3d6db"/><stop offset="1" stop-color="#9199a8"/></linearGradient>
+        <linearGradient id="metal"><stop stop-color="#616c78"/><stop offset=".22" stop-color="#f3f4f5"/><stop offset=".64" stop-color="#a8b1bd"/><stop offset="1" stop-color="#4c5560"/></linearGradient>
+        <linearGradient id="cap" x2="0" y2="1"><stop stop-color="#fdfefe"/><stop offset=".77" stop-color="#bbc2cd"/><stop offset="1" stop-color="#8d929a"/></linearGradient>
+        <radialGradient id="light"><stop stop-color="currentColor"/><stop offset=".44" stop-color="currentColor" stop-opacity=".82"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+        <filter id="blur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+      </defs>
+      <g id="front"><rect x="50" y="340" width="870" height="15" rx="7" filter="url(#blur)" opacity=".76"/><rect x="48" y="338" width="874" height="5" rx="2"/></g>
+      <rect x="782" y="3" width="48" height="26" rx="6" fill="url(#metal)"/><rect x="709" y="12" width="16" height="18" rx="3" fill="url(#metal)"/>
+      <rect x="25" y="22" width="920" height="317" rx="16" fill="#747e8c"/>
+      <rect x="25" y="19" width="920" height="314" rx="15" fill="url(#alu)" stroke="#eff4ff"/>
+      <rect x="42" y="36" width="886" height="279" rx="7" fill="#202833" stroke="#737781"/>
+      <g font-size="8" fill="#ced3dd" font-family="monospace"><text x="56" y="52" letter-spacing="3">H Y Z E N</text><text x="811" y="52" letter-spacing="2">USB   2.4G   BT</text></g>
+      <g id="caps"></g>
+    </svg>
+    <noscript>Enable JavaScript for an interactive preview. No hardware access is required.</noscript>
+    <figcaption data-t="try">Choose a theme to preview it</figcaption>
+    <div id="themes"></div>
+    <p class="note" data-t="note">Illustration only. This page never connects to your keyboard.</p>
+  </figure>
+  <section>
+    <div><h2 data-t="status">In development</h2><p data-t="release">No installer yet. The first Mac build will appear on GitHub Releases.</p></div>
+    <a href="https://github.com/JamesNolan17/Hyzen/releases" data-t="link">View releases ↗</a>
+  </section>
+  <article><h2 data-t="guide">Before you install</h2>
+    <details open><summary data-t="connect">Which keyboards work?</summary><p data-t="usb"></p></details>
+    <details><summary data-t="privacy">Why Input Monitoring?</summary><p data-t="permissions"></p></details>
+    <details><summary data-t="apply">Does previewing a theme write to the keyboard?</summary><p data-t="save"></p></details>
+  </article>
+</main>
+<footer data-t="legal">Independent project. Not affiliated with or endorsed by Lofree.</footer>
+</body></html>
